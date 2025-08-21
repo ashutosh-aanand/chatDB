@@ -111,12 +111,36 @@ pnpm start
 
 The MCP server communicates via stdio and can be integrated with any MCP-compatible client.
 
+#### LLM-Enhanced Usage Workflow
+
+1. **Get Schema for Analysis**
+   ```bash
+   # Use get_schema_for_llm_analysis to understand database structure
+   ```
+
+2. **Process Natural Language Knowledge**
+   ```bash
+   # Use process_natural_language_knowledge for business logic input
+   ```
+
+3. **LLM-Powered Schema Analysis**
+   ```bash
+   # Use analyze_schema_with_llm for optimization insights
+   ```
+
+4. **Enhanced Knowledge Building**
+   ```bash
+   # Use add_knowledge_with_llm_processing for intelligent annotations
+   ```
+
+See [examples/usage.md](examples/usage.md) for detailed usage examples and [docs/llm-integration.md](docs/llm-integration.md) for LLM integration details.
+
 ## 📊 Data Formats
 
 ### Schema Format (`schema.json`)
 ```json
 {
-  "database": "tocom",
+  "database": "your_database",
   "last_updated": "2025-08-22T12:00:00Z",
   "tables": [
     {
@@ -135,7 +159,7 @@ The MCP server communicates via stdio and can be integrated with any MCP-compati
 ### Knowledge Format (`knowledge.json`)
 ```json
 {
-  "database": "tocom",
+  "database": "your_database",
   "last_updated": "2025-08-22T12:00:00Z",
   "annotations": [
     {

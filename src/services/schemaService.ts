@@ -156,13 +156,13 @@ export class SchemaService {
     return await this.extractSchema();
   }
 
-  resolveTableName(abstractTableName: string, userId: string): string {
-    const schema = this.loadSchema();
+  async resolveTableName(abstractTableName: string, userId: string): Promise<string> {
+    const schema = await this.loadSchema();
     if (!schema) {
       throw new Error('Schema not loaded');
     }
 
-    const table = schema.tables.find(t => t.name === abstractTableName);
+    const table = schema.tables.find((t: any) => t.name === abstractTableName);
     if (!table) {
       throw new Error(`Table ${abstractTableName} not found in schema`);
     }

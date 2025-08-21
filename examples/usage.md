@@ -112,6 +112,48 @@ pnpm cli
 }
 ```
 
+## LLM-Enhanced Actions Examples
+
+### 9. Get Schema for LLM Analysis
+```json
+{
+  "name": "get_schema_for_llm_analysis",
+  "arguments": {}
+}
+```
+
+### 10. Add Knowledge with LLM Processing
+```json
+{
+  "name": "add_knowledge_with_llm_processing",
+  "arguments": {
+    "raw_user_input": "The wa_sent_details table tracks WhatsApp message delivery status",
+    "context": "Developer is explaining business logic for debugging purposes"
+  }
+}
+```
+
+### 11. Analyze Schema with LLM
+```json
+{
+  "name": "analyze_schema_with_llm",
+  "arguments": {
+    "analysis_type": "business_logic"
+  }
+}
+```
+
+### 12. Process Natural Language Knowledge
+```json
+{
+  "name": "process_natural_language_knowledge",
+  "arguments": {
+    "natural_language_input": "Campaigns have multiple delivery channels - WhatsApp, Email, and SMS. Each tracks delivery status separately.",
+    "target_context": "Campaign delivery system understanding"
+  }
+}
+```
+
 ## Natural Language Query Flow for Debugging
 
 1. **Developer asks**: "Show me delivery success rates for WhatsApp campaigns for merchant 12345"
@@ -181,6 +223,25 @@ pnpm cli
 - **Dangerous Keywords Blocked**: DROP, DELETE, INSERT, UPDATE, etc.
 - **User Isolation**: User-specific table resolution
 
+### Restrictions Configuration
+The tool uses `knowledge-base/restrictions.json` for comprehensive security:
+
+- **Query Restrictions**: Forbidden keywords, patterns, and functions
+- **Table Restrictions**: Blocked tables and sensitive columns
+- **Rate Limiting**: Query and operation frequency limits
+- **Data Privacy**: Sensitive data masking and exposure limits
+- **Compliance**: GDPR, HIPAA, SOX compliance settings
+- **Emergency Controls**: Emergency shutdown and violation handling
+
+### Security Examples
+```json
+// Blocked operations
+"forbidden_keywords": ["DROP", "DELETE", "INSERT", "UPDATE", "CREATE", "ALTER"]
+"forbidden_tables": ["information_schema", "mysql", "performance_schema"]
+"max_queries_per_minute": 60
+"max_data_exposure": 1000
+```
+
 ## Error Handling
 
 The MCP tool provides detailed error messages for:
@@ -214,9 +275,70 @@ The MCP tool provides detailed error messages for:
 - "Check table sizes and growth patterns"
 - "Monitor query performance metrics"
 
+## LLM-Enhanced Workflow
+
+### Step-by-Step LLM Integration Process
+
+1. **Initial Schema Understanding**
+   ```json
+   {
+     "name": "get_schema_for_llm_analysis",
+     "arguments": {}
+   }
+   ```
+
+2. **Natural Language Knowledge Processing**
+   ```json
+   {
+     "name": "process_natural_language_knowledge",
+     "arguments": {
+       "natural_language_input": "Explain the business logic of our campaign system",
+       "target_context": "Campaign management and delivery tracking"
+     }
+   }
+   ```
+
+3. **LLM-Powered Schema Analysis**
+   ```json
+   {
+     "name": "analyze_schema_with_llm",
+     "arguments": {
+       "analysis_type": "business_logic"
+     }
+   }
+   ```
+
+4. **Enhanced Knowledge Building**
+   ```json
+   {
+     "name": "add_knowledge_with_llm_processing",
+     "arguments": {
+       "raw_user_input": "The delivery_status field indicates whether a message was sent, delivered, or failed",
+       "context": "Column annotation for debugging delivery issues"
+     }
+   }
+   ```
+
+### LLM Analysis Types Available
+- **`business_logic`**: Analyze business logic and data flow patterns
+- **`relationships`**: Identify table relationships and foreign key patterns
+- **`naming_conventions`**: Review naming conventions and suggest improvements
+- **`optimization`**: Suggest query optimization and indexing strategies
+
 ## Integration with Cursor/LLM
 
-1. Configure MCP in your client
-2. Use the `mcp-config.json` file as reference
-3. The tool will be available as `chatdb-mysql` server
-4. All actions are available through the MCP protocol
+1. **Configure MCP in your client**
+   - Use the `mcp-config.json` file as reference
+   - The tool will be available as `chatdb-mysql` server
+
+2. **LLM-Enhanced Features**
+   - All core actions are available through the MCP protocol
+   - LLM tools provide intelligent schema understanding
+   - Natural language knowledge processing
+   - Automated business logic analysis
+
+3. **Recommended Workflow**
+   - Start with `get_schema_for_llm_analysis` for comprehensive understanding
+   - Use `process_natural_language_knowledge` for business logic input
+   - Leverage `analyze_schema_with_llm` for optimization insights
+   - Build knowledge base with `add_knowledge_with_llm_processing`

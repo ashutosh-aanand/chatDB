@@ -42,11 +42,6 @@ export class ChatDBMCPServer {
       {
         name: 'chatdb-mysql-mcp',
         version: '1.0.0',
-      },
-      {
-        capabilities: {
-          tools: {},
-        },
       }
     );
 
@@ -241,7 +236,7 @@ export class ChatDBMCPServer {
             return await this.handleExtractSchema();
 
           case 'refresh_schema':
-            return await this.handleRefreshSchema(args.force || false);
+            return await this.handleRefreshSchema(Boolean(args?.force));
 
           case 'add_knowledge':
             return await this.handleAddKnowledge(args);
