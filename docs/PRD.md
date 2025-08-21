@@ -5,12 +5,12 @@
 - **Version**: 2.0.0
 - **Last Updated**: August 22, 2025
 - **Status**: Implementation Complete
-- **Project**: ChatDB MySQL MCP Tool for tocom Platform
-- **Stakeholders**: tocom Development Team, Merchants, Database Administrators
+- **Project**: ChatDB MySQL MCP Tool for Development Platform
+- **Stakeholders**: Development Team, QA Engineers, Tech Ops Teams, Database Administrators
 
 ## 🎯 Executive Summary
 
-The ChatDB MySQL MCP Tool is a Model Context Protocol (MCP) implementation that enables **developers, QA engineers, and tech ops teams** on the **tocom** platform to query MySQL databases using natural language through LLM integration. The tool provides secure, intelligent database access with comprehensive security restrictions, LLM-enhanced knowledge processing, and automated schema management for faster debugging and issue resolution.
+The ChatDB MySQL MCP Tool is a Model Context Protocol (MCP) implementation that enables **developers, QA engineers, and tech ops teams** to query MySQL databases using natural language through LLM integration. The tool provides secure, intelligent database access with comprehensive security restrictions, LLM-enhanced knowledge processing, and automated schema management for faster debugging and issue resolution.
 
 ### Key Achievements
 - ✅ **LLM Integration**: Leverages Cursor agent's built-in LLM for intelligent processing
@@ -22,7 +22,7 @@ The ChatDB MySQL MCP Tool is a Model Context Protocol (MCP) implementation that 
 ## 🎯 Product Vision
 
 ### Mission Statement
-Enable tocom development, QA, and tech ops teams to interact with campaign data using natural language queries for faster debugging and issue resolution while maintaining enterprise-grade security and providing intelligent insights through LLM integration.
+Enable development, QA, and tech ops teams to interact with database data using natural language queries for faster debugging and issue resolution while maintaining enterprise-grade security and providing intelligent insights through LLM integration.
 
 ### Success Metrics
 - **Adoption Rate**: 80% of dev/QA/ops teams using natural language queries within 3 months
@@ -84,7 +84,7 @@ Enable tocom development, QA, and tech ops teams to interact with campaign data 
 ```
 ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
 │   Cursor Agent  │    │   MCP Server    │    │   MySQL DB      │
-│   (LLM Client)  │◄──►│   (ChatDB)      │◄──►│   (tocom)       │
+│   (LLM Client)  │◄──►│   (ChatDB)      │◄──►│   (Database)    │
 └─────────────────┘    └─────────────────┘    └─────────────────┘
                               │
                               ▼
@@ -325,7 +325,7 @@ DB_HOST=localhost
 DB_PORT=3306
 DB_USER=your_username
 DB_PASSWORD=your_password
-DB_DATABASE=tocom
+DB_DATABASE=your_database
 NODE_ENV=production
 LOG_LEVEL=info
 ```
@@ -434,9 +434,9 @@ LOG_LEVEL=info
 
 ## 🎉 Conclusion
 
-The ChatDB MySQL MCP Tool represents a significant advancement in database accessibility for tocom development, QA, and tech ops teams. By combining the power of natural language processing with enterprise-grade security and intelligent knowledge management, the tool provides a secure, efficient, and user-friendly way to debug issues and interact with campaign data.
+The ChatDB MySQL MCP Tool represents a significant advancement in database accessibility for development, QA, and tech ops teams. By combining the power of natural language processing with enterprise-grade security and intelligent knowledge management, the tool provides a secure, efficient, and user-friendly way to debug issues and interact with database data.
 
-The implementation successfully addresses all core requirements while providing a foundation for future enhancements. The LLM integration, security framework, and knowledge organization create a robust platform that can scale with the growing needs of the tocom platform.
+The implementation successfully addresses all core requirements while providing a foundation for future enhancements. The LLM integration, security framework, and knowledge organization create a robust platform that can scale with the growing needs of the development platform.
 
 ### Key Success Factors
 1. **Security First**: Comprehensive restrictions and validation
@@ -446,7 +446,7 @@ The implementation successfully addresses all core requirements while providing 
 5. **Maintainability**: Well-organized code and documentation
 6. **Debugging Efficiency**: Faster issue identification and resolution
 
-The tool is ready for production deployment and will significantly improve the development and operations experience on the tocom platform.
+The tool is ready for production deployment and will significantly improve the development and operations experience on the platform.
 
 ---
 

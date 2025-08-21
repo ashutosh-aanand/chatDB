@@ -1,0 +1,51 @@
+{
+  "version": "1.0.0",
+  "description": "Example restrictions configuration - copy to restrictions.json and customize",
+  "last_updated": "2025-01-22T00:00:00Z",
+  
+  "query_restrictions": {
+    "forbidden_keywords": [
+      "DROP",
+      "DELETE", 
+      "INSERT",
+      "UPDATE",
+      "CREATE",
+      "ALTER",
+      "TRUNCATE"
+    ],
+    "max_query_length": 5000,
+    "max_result_rows": 5000,
+    "max_execution_time_ms": 15000,
+    "allowed_query_types": ["SELECT"]
+  },
+  
+  "table_restrictions": {
+    "forbidden_tables": [
+      "information_schema",
+      "mysql",
+      "performance_schema"
+    ],
+    "max_tables_per_query": 5,
+    "restricted_columns": [
+      "password",
+      "secret",
+      "key"
+    ]
+  },
+  
+  "rate_limiting": {
+    "max_queries_per_minute": 30,
+    "max_schema_operations_per_hour": 5,
+    "max_knowledge_operations_per_hour": 25
+  },
+  
+  "data_privacy": {
+    "mask_sensitive_data": true,
+    "max_data_exposure": 500
+  },
+  
+  "compliance": {
+    "gdpr_compliant": true,
+    "data_retention_days": 30
+  }
+}
